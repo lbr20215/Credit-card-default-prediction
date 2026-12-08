@@ -19,7 +19,6 @@ The project compares an interpretable baseline (logistic regression) with strong
 | Rows / columns | 30,000 / 25 |
 | Target | `default.payment.next.month` (1 = default) |
 | Class balance | 22.1 % default, 77.9 % no default |
-| Missing values | none |
 
 Main variables: credit limit (`LIMIT_BAL`), demographics (`SEX`, `EDUCATION`, `MARRIAGE`, `AGE`), six months of repayment status (`PAY_0`–`PAY_6`), bill amounts (`BILL_AMT1–6`) and payment amounts (`PAY_AMT1–6`).
 
@@ -30,9 +29,9 @@ Main variables: credit limit (`LIMIT_BAL`), demographics (`SEX`, `EDUCATION`, `M
 1. **Data checks**: missing values, class imbalance, exploratory plots.
 2. **Cleaning**: undocumented category codes in `EDUCATION` (0, 5, 6) and `MARRIAGE` (0) are merged into "others".
 3. **Preprocessing**: stratified 80/20 train/test split, scaling for numeric features and one-hot encoding for nominal ones, all fitted on training data only (no leakage).
-4. **Logistic regression**: a baseline, a one-hot version, and a **decorrelated version** that drops one feature from every pair with |r| ≥ 0.80 (the filter is part of the pipeline, so it is re-learned inside each cross-validation fold). Coefficients and variance inflation factors (VIF) are compared before and after.
+4. **Logistic regression**: a baseline model with one-hot encoding implemented.
 5. **Other models**: Random Forest, XGBoost, LightGBM, and a multi-layer perceptron.
-6. **Evaluation**: 5-fold stratified cross-validation, hold-out ROC-AUC, log-loss, Brier score, ROC and calibration curves, confusion matrices, and predicted-probability density plots.
+6. **Evaluation**: 5-fold stratified cross-validation, ROC-AUC, log-loss, Brier score, ROC and calibration curves, confusion matrices, and predicted-probability density plots.
 7. **Risk tiers**: converting predicted probabilities into descriptive risk bands.
 
 ## Results (hold-out test set)
@@ -43,8 +42,7 @@ Main variables: credit limit (`LIMIT_BAL`), demographics (`SEX`, `EDUCATION`, `M
 | LightGBM | 0.781 | 0.785 | 0.427 | 0.134 |
 | Random Forest | 0.779 | 0.780 | 0.431 | 0.135 |
 | Neural network (MLP) | 0.768 | 0.773 | 0.433 | 0.136 |
-| Logistic regression (one-hot) | 0.721 | 0.728 | 0.463 | 0.145 |
-| Logistic regression (decorrelated) | *fill in after running* | *fill in* | *fill in* | *fill in* |
+| Logistic regression | 0.721 | 0.728 | 0.463 | 0.145 |
 
 **Take-aways**
 
