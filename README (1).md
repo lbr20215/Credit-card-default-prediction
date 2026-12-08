@@ -103,4 +103,4 @@ Code: MIT License (see `LICENSE`). The dataset has its own license, see the UCI 
 
 ## Author
 
-[Your name], [your university / contact or GitHub profile]
+Łukasz Brzoska
